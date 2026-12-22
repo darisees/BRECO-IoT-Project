@@ -12,9 +12,9 @@ This repository is submitted for the **TEKRA 2026 Competition** under the **IoT 
 
 **Team Members:**
 
-1. Muhammad Haidar Abiyyah Yahya - 255150301111017 - Leader
-2. Muhammad Faiz - 255150301111018 - Member 1
-3. Fathir Rachman Wicaksono - 255150300111029 - Member 2
+1. Muhammad Haidar Abiyyah Yahya - Leader
+2. Muhammad Faiz - Member 1
+3. Fathir Rachman Wicaksono - Member 2
 
 ---
 
