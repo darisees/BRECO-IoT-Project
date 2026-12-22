@@ -92,8 +92,8 @@ Expect it to be incomplete, for the reasons above.
 
 Duo Trio HaFaFa, Faculty of Computer Science, Universitas Brawijaya:
 
-- Muhammad Haidar Abiyyah Yahya (lead)
-- Muhammad Faiz
-- Fathir Rachman Wicaksono
+- Muhammad Haidar Abiyyah Yahya ([@darisees](https://github.com/darisees)), lead
+- Muhammad Faiz ([@itsmuhammadfaiz](https://github.com/itsmuhammadfaiz))
+- Fathir Rachman Wicaksono ([@Tyraurus](https://github.com/Tyraurus))
 
 The BH1750 chip is by Gatul (MIT). The PZEM-004T chip is adapted from [this Wokwi example](https://wokwi.com/projects/396609649340376065).
