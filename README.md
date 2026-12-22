@@ -1,6 +1,6 @@
 # BRECO: Brawijaya Smart Energy Conservation System
 
-> **Status: unfinished competition prototype.** The ESP32 simulation was never completed because we got stuck on the MQTT part, and the backend was never built. There is no schedule for continuing it. The repository is kept as a record of the design and of how far the code got.
+> **Status: unfinished competition prototype.** The ESP32 simulation stopped at the MQTT part, and the backend was never built. There is no schedule for continuing it. The repository is kept as a record of the design and of how far the code got.
 
 BRECO is a concept for cutting electricity waste in university classrooms: detect whether a room is in use, and switch off the lights and air conditioning when it is not. We designed it for the IoT & Embedded System Challenge at TEKRA 2026, using the Faculty of Computer Science (FILKOM), Universitas Brawijaya as the pilot case.
 
@@ -57,7 +57,11 @@ The estimated hardware cost was Rp 450,000 per classroom.
 
 ## Where MQTT got stuck
 
-The cause is not confirmed. Reading the code points to these suspects, **none of them tested**:
+We planned to test MQTT inside the Wokwi simulation first. When we got there, we understood that the MQTT setup we needed required a paid Wokwi plan. We had no budget for it, so we stopped there.
+
+For context, [Wokwi's documentation](https://docs.wokwi.com/guides/esp32-wifi) (checked in December 2026) says that reaching services on your own computer or network, such as a local MQTT broker, needs the Private Gateway, which is only for paying users. Our design used a local broker with Node-RED and InfluxDB. The free Public Gateway does allow outgoing internet connections, so the public HiveMQ broker used in `sketch.ino` may be reachable without paying. We have not verified that.
+
+Anyone who picks this up should also check these points in the code. They come from reading it, and **none of them has been tested**:
 
 - **Packet size.** The telemetry packet is about 264 to 276 bytes, while PubSubClient has a default buffer of 256 bytes. `publish()` then returns `false`, and the sketch does not check it. `mqttClient.setBufferSize(512)` would be the first thing to try.
 - **Blocking connection.** `setup()` waits in `reconnectMQTT()` until the broker answers. If it never does, Blynk and the room logic never start.
